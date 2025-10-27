@@ -1,0 +1,74 @@
+name:       cql
+version:    0.1.0.0
+github:     "githubuser/cql"
+license:    BSD-3-Clause
+author:     "Hathem Trabelsi"
+maintainer: "None"
+copyright:  "2025 University of Southampton"
+
+extra-source-files:
+- README.md
+- CHANGELOG.md
+
+# Metadata used when publishing your package:
+# synopsis: Short description of your package
+# category: Web
+
+description: Alex and Happy project.
+
+dependencies:
+- base >= 4.7 && < 5
+- array
+- containers
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+library:
+  source-dirs: src
+  verbatim: |
+    build-tool-depends:
+      alex:alex,
+      happy:happy
+
+executables:
+  cqli:
+    main: Main.hs
+    source-dirs: app/cqli
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - containers
+    - cql
+  cql:
+    main: Main.hs
+    source-dirs: app/cql
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - containers
+    - cql
+  
+
+tests:
+  cql-test:
+    main:        Spec.hs
+    source-dirs: test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - cql
